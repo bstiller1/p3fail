@@ -1,0 +1,20 @@
+@if (property) {
+  <article class="property-detail">
+    <img [src]="property.imageUrl" [alt]="property.title" class="hero" />
+    <h1>{{ property.title }}</h1>
+    <p class="price">CAD {{ property.price }}</p>
+    <p class="address">{{ property.address }}</p>
+    <div class="specs">
+      <span>Beds: {{ property.bedrooms }}</span> | <span>Baths: {{ property.bathrooms }}</span>
+    </div>
+
+    <p class="desc">{{ property.description }}</p>
+
+    <a
+      [routerLink]="['/property-viewing']"
+      [queryParams]="{ propertyId: property.id }"
+      class="btn-primary"
+      >Schedule Private Viewing</a
+    >
+  </article>
+}

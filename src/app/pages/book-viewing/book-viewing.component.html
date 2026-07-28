@@ -1,0 +1,35 @@
+<section class="booking-form-wrapper">
+  <h2>Book a Private Showing</h2>
+  <p>
+    Property Ref: <strong>{{ propertyId }}</strong>
+  </p>
+
+  @if (submitted) {
+    <div class="success-message">
+      <h3>Showing Request Received!</h3>
+      <p>Our agent will contact you shortly to confirm the appointment time.</p>
+    </div>
+  }
+
+  @if (!submitted) {
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="fullName">Full Name:</label>
+        <input id="fullName" type="text" formControlName="fullName" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" type="email" formControlName="email" />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone (10 digits):</label>
+        <input id="phone" type="tel" formControlName="phone" />
+      </div>
+      <div class="form-group">
+        <label for="preferredDate">Preferred Date:</label>
+        <input id="preferredDate" type="date" formControlName="preferredDate" />
+      </div>
+      <button type="submit" [disabled]="bookingForm.invalid">Submit Showing Request</button>
+    </form>
+  }
+</section>

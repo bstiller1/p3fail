@@ -1,0 +1,14 @@
+<section class="catalog">
+  <h1>Featured Real Estate</h1>
+  <div class="grid">
+    @for (item of properties; track item.id) {
+      <div class="card">
+        <img [src]="item.imageUrl" [alt]="item.title" />
+        <h2>{{ item.title }}</h2>
+        <p class="price">CAD ${{ item.price.toLocaleString() }}</p>
+        <p>{{ item.address }}</p>
+        <a [routerLink]="['/properties', item.id]" class="btn">View Details</a>
+      </div>
+    }
+  </div>
+</section>
